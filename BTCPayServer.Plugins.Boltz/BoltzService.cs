@@ -479,7 +479,7 @@ public class BoltzService(
         {
             _settings!.Remove(storeId, out var oldSettings);
 
-            var boltzUrl = GetLightningClient(oldSettings)?.ToString();
+            var boltzUrl = oldSettings?.GetLightningConnectionString();
             var paymentMethod =
                 data?.GetPaymentMethodConfig<LightningPaymentMethodConfig>(paymentMethodId, paymentHandlers);
             if (paymentMethod is not null && paymentMethod.GetExternalLightningUrl() == boltzUrl)
@@ -491,11 +491,13 @@ public class BoltzService(
         else
         {
             await CheckSettings(settings);
-            var lightningClient = GetLightningClient(settings);
-            if (lightningClient is not null)
+            if (settings.GetLightningConnectionString() is { } connectionString)
             {
-                var paymentMethod = new LightningPaymentMethodConfig();
-                paymentMethod.SetLightningUrl(lightningClient);
+                var paymentMethod = new LightningPaymentMethodConfig
+                {
+                    ConnectionString = connectionString,
+                    InternalNodeRef = null
+                };
 
                 data!.SetPaymentMethodConfig(PaymentTypes.LN.GetPaymentMethodId("BTC"),
                     JObject.FromObject(paymentMethod));

@@ -52,11 +52,6 @@ public class BoltzLightningClient(
 
     // TODO
 
-    public override string ToString()
-    {
-        return $"type=boltz;server={settings.GrpcUrl};macaroon={settings.Macaroon};walletId={walletId};allowinsecure=true";
-    }
-
     private LightningPayment PaymentFromSwapInfo(SwapInfo info)
     {
         var invoice = BOLT11PaymentRequest.Parse(info.Invoice, network);

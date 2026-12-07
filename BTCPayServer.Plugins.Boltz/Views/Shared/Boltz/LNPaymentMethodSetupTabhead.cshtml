@@ -25,7 +25,7 @@ else
     <label for="LightningNodeType-Boltz">Use Boltz</label>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const typePrefix = '@lnClient.ToString()';
+            const typePrefix = @Json.Serialize(BoltzService.GetSettings(Model.StoreId)?.GetLightningConnectionString());
             const connStringEl = document.getElementById('ConnectionString')
             delegate('change', 'input[name="LightningNodeType"]', e => {
                 const activeEl = document.querySelector('input[name="LightningNodeType"]:checked')

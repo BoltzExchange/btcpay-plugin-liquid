@@ -41,6 +41,11 @@ public class BoltzSettings
 
     public Wallet? StandaloneWallet { get; set; }
 
+    public string? GetLightningConnectionString()
+        => StandaloneWallet is null
+            ? null
+            : $"type=boltz;server={GrpcUrl};macaroon={Macaroon};walletId={StandaloneWallet.Id};allowinsecure=true";
+
     public bool CredentialsPopulated()
     {
         return
