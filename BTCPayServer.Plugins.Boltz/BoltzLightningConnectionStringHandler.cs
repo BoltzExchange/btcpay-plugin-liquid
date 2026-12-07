@@ -45,7 +45,9 @@ public class BoltzLightningConnectionStringHandler(BoltzDaemon daemon) : ILightn
             allowInsecure = allowinsecureStr.Equals("true", StringComparison.OrdinalIgnoreCase);
         }
 
-        if (!LightningConnectionStringHelper.VerifySecureEndpoint(uri, allowInsecure))
+        // This is only the transport-scheme policy; BoltzClient owns certificate pinning.
+        if (uri.Scheme != Uri.UriSchemeHttps && !allowInsecure &&
+            !uri.Host.EndsWith(".onion", StringComparison.OrdinalIgnoreCase))
         {
             error = "The key 'allowinsecure' is false, but server's Uri is not using https";
             return null;
